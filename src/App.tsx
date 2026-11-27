@@ -14,14 +14,23 @@ import type { ViewKey, WeatherCondition } from './types/app';
 const CornerStatus = lazy(() => import('./components/CornerStatus').then((m) => ({ default: m.CornerStatus })));
 const CornerNotes = lazy(() => import('./components/CornerNotes').then((m) => ({ default: m.CornerNotes })));
 const SpotifyPlayer = (_props: Record<string, unknown>) => (
-  <iframe
-        src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID"
-    width="100%"
-    height="352"
-    style={{ border: 0, borderRadius: 16 }}
-    allow="encrypted-media"
-    loading="lazy"
-  />
+  <section className="relative z-[2] mx-auto mt-10 w-full max-w-4xl rounded-[2rem] border border-white/60 bg-white/45 p-5 text-center shadow-[0_18px_44px_-22px_rgba(124,92,180,0.35)] backdrop-blur-md dark:border-white/15 dark:bg-[#161126]/80 sm:p-7">
+    <h2 className="font-display text-3xl font-medium tracking-tight text-[#241b35] dark:text-[#f3ecfc]">
+      Our playlist
+    </h2>
+    <p className="mt-1 text-xs italic text-[#5d4c7a] dark:text-[#cbd5e1]">a shared soundtrack ✧</p>
+    <div aria-hidden="true" className="silver-divider mx-auto my-4 h-px w-24" />
+    <iframe
+      src="https://open.spotify.com/embed/playlist/https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID?theme=0?theme=0"
+      title="Our Spotify playlist"
+      width="100%"
+      height="352"
+      style={{ border: 0, borderRadius: 20 }}
+      allow="encrypted-media"
+      loading="lazy"
+    />
+  </section>
+);
 );
 const HippoGame = lazy(() => import('./components/HippoGame').then((m) => ({ default: m.HippoGame })));
 const OrcaGame = lazy(() => import('./components/OrcaGame').then((m) => ({ default: m.OrcaGame })));
