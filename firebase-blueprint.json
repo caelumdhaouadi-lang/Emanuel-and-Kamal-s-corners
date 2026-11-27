@@ -1,0 +1,432 @@
+{
+  "entities": {
+    "CornerStatus": {
+      "title": "CornerStatus",
+      "description": "A quiet status line and mood preset displayed at the top of Kamal's or Emanuel's corner.",
+      "type": "object",
+      "properties": {
+        "corner": {
+          "type": "string",
+          "enum": ["kamal", "emanuel"],
+          "description": "Which partner corner this status belongs to."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Short quiet status line."
+        },
+        "mood": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional mood or activity preset key."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the partner who updated the status."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of the author."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility between both partners."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when status was updated."
+        }
+      },
+      "required": ["corner", "text", "mood", "authorUid", "authorName", "visibility", "updatedAt"]
+    },
+    "CornerNote": {
+      "title": "CornerNote",
+      "description": "A rich-text letter, photo, or voice memo saved in Kamal's or Emanuel's corner.",
+      "type": "object",
+      "properties": {
+        "corner": {
+          "type": "string",
+          "enum": ["kamal", "emanuel"],
+          "description": "Corner identifier."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional note heading."
+        },
+        "bodyHtml": {
+          "type": "string",
+          "maxLength": 12000,
+          "description": "Sanitized HTML content of the note."
+        },
+        "bodyText": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Plain text extract for searching."
+        },
+        "imageData": {
+          "type": "string",
+          "maxLength": 260000,
+          "description": "Optional compressed base64 data URI image."
+        },
+        "audioData": {
+          "type": "string",
+          "maxLength": 340000,
+          "description": "Optional base64 voice memo data URI."
+        },
+        "audioDurationMs": {
+          "type": "number",
+          "description": "Duration of the voice memo in milliseconds."
+        },
+        "stamp": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional tulip stamp key."
+        },
+        "unlockDate": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Optional YYYY-MM-DD time capsule unlock date."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned."
+        },
+        "favorited": {
+          "type": "boolean",
+          "description": "Whether the note is starred/favorited."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the note is archived."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the note author."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of the note author."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility between both partners."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "corner",
+        "title",
+        "bodyHtml",
+        "bodyText",
+        "imageData",
+        "audioData",
+        "audioDurationMs",
+        "stamp",
+        "unlockDate",
+        "pinned",
+        "favorited",
+        "archived",
+        "authorUid",
+        "authorName",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NoteComment": {
+      "title": "NoteComment",
+      "description": "A reply or comment attached to a CornerNote.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent CornerNote document ID."
+        },
+        "corner": {
+          "type": "string",
+          "enum": ["kamal", "emanuel"],
+          "description": "Corner identifier."
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Comment text."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of comment author."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of comment author."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": ["noteId", "corner", "body", "authorUid", "authorName", "visibility", "createdAt"]
+    },
+    "FrontPolaroid": {
+      "title": "FrontPolaroid",
+      "description": "A Polaroid photo clipped to the front door clothesline.",
+      "type": "object",
+      "properties": {
+        "imageData": {
+          "type": "string",
+          "maxLength": 260000,
+          "description": "Compressed base64 image data URI."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Tiny handwritten caption."
+        },
+        "favorited": {
+          "type": "boolean",
+          "description": "Whether the Polaroid is starred."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the Polaroid is archived."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the uploader."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of uploader."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": ["imageData", "caption", "favorited", "archived", "authorUid", "authorName", "visibility", "createdAt"]
+    },
+    "ConstellationStar": {
+      "title": "ConstellationStar",
+      "description": "A star placed on the shared Constellation Connect night sky.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "Horizontal coordinate percentage (2-98)."
+        },
+        "y": {
+          "type": "number",
+          "description": "Vertical coordinate percentage (4-96)."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional star name."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["silver", "gold"],
+          "description": "Star color tone."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of star creator."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of creator."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": ["x", "y", "label", "tone", "authorUid", "authorName", "visibility", "createdAt"]
+    },
+    "ConstellationLine": {
+      "title": "ConstellationLine",
+      "description": "A connecting line between two stars in the shared night sky.",
+      "type": "object",
+      "properties": {
+        "fromStarId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Starting star document ID."
+        },
+        "toStarId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Ending star document ID."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of line creator."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of creator."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": ["fromStarId", "toStarId", "authorUid", "authorName", "visibility", "createdAt"]
+    },
+    "SavedConstellation": {
+      "title": "SavedConstellation",
+      "description": "A snapshot of stars and lines saved to the Constellation gallery.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Constellation title."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Constellation caption."
+        },
+        "stars": {
+          "type": "array",
+          "description": "Snapshot array of star objects (max 60)."
+        },
+        "lines": {
+          "type": "array",
+          "description": "Snapshot array of line objects (max 120)."
+        },
+        "starCount": {
+          "type": "number",
+          "description": "Total star count."
+        },
+        "lineCount": {
+          "type": "number",
+          "description": "Total line count."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of saver."
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display name of saver."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["shared"],
+          "description": "Shared visibility."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "caption",
+        "stars",
+        "lines",
+        "starCount",
+        "lineCount",
+        "authorUid",
+        "authorName",
+        "visibility",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/cornerStatuses/{cornerId}": {
+      "schema": { "$ref": "#/entities/CornerStatus" },
+      "description": "Partner corner status & mood presets."
+    },
+    "/cornerNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/CornerNote" },
+      "description": "Letters, photos, time capsules, and voice memos in Kamal's and Emanuel's corners."
+    },
+    "/noteComments/{commentId}": {
+      "schema": { "$ref": "#/entities/NoteComment" },
+      "description": "Comments attached to corner notes."
+    },
+    "/frontPolaroids/{polaroidId}": {
+      "schema": { "$ref": "#/entities/FrontPolaroid" },
+      "description": "Polaroids clipped to the front door clothesline."
+    },
+    "/constellationStars/{starId}": {
+      "schema": { "$ref": "#/entities/ConstellationStar" },
+      "description": "Stars placed in the shared night sky."
+    },
+    "/constellationLines/{lineId}": {
+      "schema": { "$ref": "#/entities/ConstellationLine" },
+      "description": "Connecting lines between stars in the shared night sky."
+    },
+    "/savedConstellations/{constellationId}": {
+      "schema": { "$ref": "#/entities/SavedConstellation" },
+      "description": "Archived shared constellations."
+    }
+  }
+}

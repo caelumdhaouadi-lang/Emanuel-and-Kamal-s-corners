@@ -1,0 +1,531 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --silver-ink: #475569;
+  --silver-bright: #e2e8f0;
+  --silver-mid: #94a3b8;
+  --silver-deep: #334155;
+  --gold-ink: #8a641c;
+  --gold-bright: #f5df9c;
+  --gold-mid: #c6a154;
+  --gold-deep: #6e4e12;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: #261c38;
+  background-color: #f8eff9;
+  min-height: 100dvh;
+  margin: 0;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.dark body {
+  color: #f4eefc;
+  background-color: #120e1e;
+}
+
+/* Canvases */
+.canvas-lavender {
+  color: #362157;
+  background:
+    radial-gradient(58rem 42rem at 12% 10%, #ddccffd9, transparent 62%),
+    radial-gradient(54rem 40rem at 88% 14%, #ecd6ffd9, transparent 60%),
+    radial-gradient(62rem 44rem at 50% 90%, #d4c0ffb8, transparent 64%),
+    linear-gradient(145deg, #f7f2ff 0%, #efe5ff 46%, #e8d9ff 100%);
+}
+
+.canvas-front {
+  color: #241b35;
+  background:
+    radial-gradient(62rem 44rem at 6% 4%, #fbcfe8db, transparent 60%),
+    radial-gradient(54rem 44rem at 50% 18%, #ddd6fecc, transparent 62%),
+    radial-gradient(62rem 46rem at 94% 10%, #bae6fddb, transparent 60%),
+    radial-gradient(60rem 40rem at 18% 86%, #f5d0feb8, transparent 64%),
+    radial-gradient(56rem 38rem at 52% 96%, #e9d5ffa6, transparent 62%),
+    radial-gradient(64rem 42rem at 86% 90%, #bfdbfed1, transparent 64%),
+    linear-gradient(135deg, #fce7f3 0%, #f3e8ff 34%, #ede9fe 54%, #e0f2fe 100%);
+}
+
+.dark .canvas-front {
+  color: #f3ecfc;
+  background:
+    radial-gradient(64rem 44rem at 10% 8%, #9d3b726e, transparent 60%),
+    radial-gradient(56rem 46rem at 50% 22%, #5535947a, transparent 62%),
+    radial-gradient(62rem 48rem at 90% 14%, #2048947d, transparent 60%),
+    radial-gradient(54rem 38rem at 24% 88%, #732f674f, transparent 64%),
+    radial-gradient(58rem 40rem at 82% 90%, #1a3d7a5c, transparent 64%),
+    linear-gradient(145deg, #110b1c 0%, #16102b 48%, #0a1429 100%);
+}
+
+.canvas-kamal {
+  color: #2c1421;
+  background:
+    radial-gradient(56rem 38rem at 12% 6%, #fbcfe8b8, transparent 64%),
+    radial-gradient(48rem 34rem at 88% 14%, #f1f5f9d9, transparent 60%),
+    radial-gradient(60rem 40rem at 50% 92%, #fdf2f8e6, transparent 68%),
+    linear-gradient(160deg, #fff5f9 0%, #fce7f3 52%, #fdf2f8 100%);
+}
+
+.dark .canvas-kamal {
+  color: #fcebf3;
+  background:
+    radial-gradient(58rem 40rem at 14% 8%, #9c386e66, transparent 64%),
+    radial-gradient(50rem 36rem at 86% 16%, #cbd5e12b, transparent 60%),
+    radial-gradient(54rem 36rem at 50% 92%, #63244745, transparent 66%),
+    linear-gradient(160deg, #160912 0%, #24101d 52%, #11070e 100%);
+}
+
+.canvas-emanuel {
+  color: #131f38;
+  background:
+    radial-gradient(56rem 38rem at 14% 8%, #bfdbfeb8, transparent 64%),
+    radial-gradient(48rem 34rem at 86% 16%, #fef3c773, transparent 60%),
+    radial-gradient(60rem 40rem at 50% 92%, #e0f2fee0, transparent 68%),
+    linear-gradient(160deg, #f3f9ff 0%, #e0f2fe 52%, #eff6ff 100%);
+}
+
+.dark .canvas-emanuel {
+  color: #f3eedc;
+  background:
+    radial-gradient(58rem 40rem at 14% 8%, #224a9475, transparent 64%),
+    radial-gradient(50rem 36rem at 86% 16%, #e5b7552e, transparent 60%),
+    radial-gradient(54rem 36rem at 50% 92%, #1632664f, transparent 66%),
+    linear-gradient(160deg, #050c1c 0%, #0a1733 52%, #050b18 100%);
+}
+
+.canvas-constellation {
+  color: #f3ecfc;
+  background:
+    radial-gradient(64rem 42rem at 16% 14%, #7c3a8a57, transparent 62%),
+    radial-gradient(58rem 40rem at 84% 20%, #1d4e896b, transparent 60%),
+    radial-gradient(52rem 34rem at 52% 52%, #58348a3d, transparent 64%),
+    radial-gradient(60rem 36rem at 24% 86%, #b4843e24, transparent 64%),
+    radial-gradient(60rem 36rem at 80% 88%, #3866a538, transparent 64%),
+    linear-gradient(165deg, #040814 0%, #09132b 42%, #130e2b 74%, #050a18 100%);
+}
+
+/* Silver & Gold Foil Cards (Compositor-only sheen transform for 60fps performance) */
+.silver-shimmer-text {
+  color: transparent;
+  background: linear-gradient(115deg, #475569 0%, #94a3b8 24%, #f8fafc 46%, #fff 50%, #e2e8f0 56%, #64748b 78%, #334155 100%) 0 0 / 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 5.5s ease-in-out infinite foil-shimmer;
+}
+
+.dark .silver-shimmer-text {
+  color: transparent;
+  background: linear-gradient(115deg, #94a3b8 0%, #cbd5e1 24%, #fff 48%, #f8fafc 52%, #cbd5e1 76%, #94a3b8 100%) 0 0 / 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.silver-glitter-card {
+  border: 1px solid #94a3b880;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -28px #64748b57, 0 8px 24px -12px #c084fc2e, inset 0 1px #ffffffe6;
+}
+
+.dark .silver-glitter-card {
+  border-color: #cbd5e16b;
+  box-shadow: 0 26px 64px -22px #000c, 0 0 42px -14px #cbd5e136, inset 0 1px #f8fafc45;
+}
+
+.silver-glitter-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(112deg, transparent 15%, #ffffff42 46%, #e2e8f059 50%, #ffffff38 54%, transparent 85%);
+  transform: translate3d(-160%, 0, 0);
+  animation: 7.5s ease-in-out infinite card-sheen-slide;
+  will-change: transform;
+}
+
+.dark .silver-glitter-card::after {
+  background: linear-gradient(112deg, transparent 15%, #f8fafc10 46%, #e2e8f022 50%, #f8fafc10 54%, transparent 85%);
+}
+
+.silver-divider {
+  background: linear-gradient(90deg, transparent 0%, #94a3b873 20%, #e2e8f0fa 50%, #94a3b873 80%, transparent 100%);
+}
+
+.dark .silver-divider {
+  background: linear-gradient(90deg, transparent 0%, #cbd5e14d 20%, #f8fafce0 50%, #cbd5e14d 80%, transparent 100%);
+}
+
+.gold-shimmer-text {
+  color: transparent;
+  background: linear-gradient(115deg, #785312 0%, #b6892b 24%, #f4dc96 46%, #fff7dc 50%, #ebd081 56%, #9f7422 78%, #6c4a10 100%) 0 0 / 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 5.5s ease-in-out infinite foil-shimmer;
+}
+
+.dark .gold-shimmer-text {
+  color: transparent;
+  background: linear-gradient(115deg, #c99c38 0%, #f1d27c 24%, #fff3cf 46%, #fff 50%, #fff3cf 54%, #f1d27c 76%, #c99c38 100%) 0 0 / 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.gold-glitter-card {
+  border: 1px solid #c6a1547a;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -28px #8f6b2342, inset 0 1px #fffae8d9;
+}
+
+.dark .gold-glitter-card {
+  border-color: #f3d58680;
+  box-shadow: 0 26px 64px -22px #000c, 0 0 40px -14px #f3d5862e, inset 0 1px #fff3cf40;
+}
+
+.gold-glitter-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(112deg, transparent 15%, #fff7d642 46%, #f3d6864f 50%, #fff7d638 54%, transparent 85%);
+  transform: translate3d(-160%, 0, 0);
+  animation: 7.5s ease-in-out infinite card-sheen-slide;
+  will-change: transform;
+}
+
+.dark .gold-glitter-card::after {
+  background: linear-gradient(112deg, transparent 15%, #fff2c414 46%, #f5d68420 50%, #fff2c412 54%, transparent 85%);
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent 0%, #c6a15461 20%, #ebce88eb 50%, #c6a15461 80%, transparent 100%);
+}
+
+.dark .gold-divider {
+  background: linear-gradient(90deg, transparent 0%, #f5da9059 20%, #fff1c6e6 50%, #f5da9059 80%, transparent 100%);
+}
+
+/* Corner Entry Buttons */
+.btn-kamal-corner {
+  background: linear-gradient(145deg, #fff5fa 0%, #fce7f3 50%, #fbcfe8 100%);
+  border: 1.5px solid #94a3b8b8;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s, border-color 0.22s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 42px -20px #be649157, inset 0 0 0 1px #ffffffe0;
+}
+
+.btn-kamal-corner::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, #ffffff8c 48%, #e2e8f080 52%, transparent 70%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-110%, 0, 0);
+}
+
+.btn-kamal-corner:hover::after {
+  transform: translate3d(110%, 0, 0);
+}
+
+.btn-kamal-corner:hover {
+  border-color: #64748be0;
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 26px 52px -18px #94a3b885, 0 0 22px -6px #fbcfe8b3, inset 0 0 0 1px #fffffff5;
+}
+
+.dark .btn-kamal-corner {
+  background: linear-gradient(145deg, #2b1523 0%, #3b1c2f 50%, #281320 100%);
+  border-color: #cbd5e194;
+  box-shadow: 0 20px 44px -20px #000000ad, inset 0 0 0 1px #f8fafc29;
+}
+
+.dark .btn-kamal-corner::after {
+  background: linear-gradient(115deg, transparent 30%, #f8fafc24 48%, #cbd5e12e 52%, transparent 70%);
+}
+
+.dark .btn-kamal-corner:hover {
+  border-color: #f8fafcd9;
+  box-shadow: 0 26px 52px -18px #cbd5e14d, inset 0 0 0 1px #f8fafc42;
+}
+
+.btn-emanuel-corner {
+  background: linear-gradient(145deg, #f3f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+  border: 1.5px solid #c6a154b8;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s, border-color 0.22s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 42px -20px #8f6b234d, inset 0 0 0 1px #fffbebe6;
+}
+
+.btn-emanuel-corner::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, #fffae699 48%, #f5df9c73 52%, transparent 70%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-110%, 0, 0);
+}
+
+.btn-emanuel-corner:hover::after {
+  transform: translate3d(110%, 0, 0);
+}
+
+.btn-emanuel-corner:hover {
+  border-color: #a47a27eb;
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 26px 52px -18px #c6a1547a, 0 0 22px -6px #bfdbfeb3, inset 0 0 0 1px #fffbebfa;
+}
+
+.dark .btn-emanuel-corner {
+  background: linear-gradient(145deg, #0d1a33 0%, #132547 50%, #0a1529 100%);
+  border-color: #f3d58699;
+  box-shadow: 0 20px 44px -20px #000000b3, inset 0 0 0 1px #fff3cf29;
+}
+
+.dark .btn-emanuel-corner::after {
+  background: linear-gradient(115deg, transparent 30%, #fff3cf24 48%, #f3d5862e 52%, transparent 70%);
+}
+
+.dark .btn-emanuel-corner:hover {
+  border-color: #fff1c6e0;
+  box-shadow: 0 26px 52px -18px #f3d58652, inset 0 0 0 1px #fff3cf42;
+}
+
+/* Compositor-only GPU animations (no drop-shadow repaints!) */
+.silver-glitter-speck {
+  animation: 3.2s ease-in-out infinite glitter-twinkle;
+  will-change: transform, opacity;
+}
+
+.gold-glitter-speck {
+  animation: 3.4s ease-in-out infinite glitter-twinkle;
+  will-change: transform, opacity;
+}
+
+@keyframes foil-shimmer {
+  0% {
+    background-position: 200%;
+  }
+  to {
+    background-position: -40%;
+  }
+}
+
+@keyframes card-sheen-slide {
+  0% {
+    transform: translate3d(-160%, 0, 0);
+  }
+  50%,
+  100% {
+    transform: translate3d(300%, 0, 0);
+  }
+}
+
+@keyframes glitter-twinkle {
+  0%,
+  to {
+    opacity: 0.3;
+    transform: scale(0.78) rotate(0deg) translateZ(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.22) rotate(18deg) translateZ(0);
+  }
+}
+
+.shooting-star {
+  animation: 8.5s cubic-bezier(0.16, 1, 0.3, 1) infinite shooting-star-glide;
+  will-change: transform, opacity;
+}
+
+.constellation-node {
+  animation: 4.4s ease-in-out infinite node-breathe;
+  will-change: transform, opacity;
+}
+
+@keyframes shooting-star-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0.6);
+  }
+  8% {
+    opacity: 0.92;
+    transform: translate3d(-45px, 26px, 0) rotate(-28deg) scaleX(1);
+  }
+  24% {
+    opacity: 0;
+    transform: translate3d(-240px, 138px, 0) rotate(-28deg) scaleX(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-240px, 138px, 0) rotate(-28deg) scaleX(0.7);
+  }
+}
+
+@keyframes node-breathe {
+  0%,
+  to {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.petal-drift-a {
+  animation: 11s ease-in-out infinite petal-float-a;
+  will-change: transform;
+}
+
+.petal-drift-b {
+  animation: 13s ease-in-out infinite petal-float-b;
+  will-change: transform;
+}
+
+@keyframes petal-float-a {
+  0%,
+  to {
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+  }
+  33% {
+    transform: translate3d(14px, 18px, 0) rotate(12deg);
+  }
+  66% {
+    transform: translate3d(-10px, 30px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes petal-float-b {
+  0%,
+  to {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  35% {
+    transform: translate3d(-16px, 20px, 0) rotate(-14deg);
+  }
+  70% {
+    transform: translate3d(10px, -10px, 0) rotate(6deg);
+  }
+}
+
+@keyframes pin-shake {
+  0%,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  40% {
+    transform: translate3d(6px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  80% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.animate-pin-shake {
+  animation: 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both pin-shake;
+}
+
+@keyframes soundwave-bar {
+  0%,
+  to {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.soundwave-bar {
+  transform-origin: bottom;
+  animation: 1.25s ease-in-out infinite soundwave-bar;
+  will-change: transform;
+}
+
+.perf-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 480px;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: 12s linear infinite vinyl-spin;
+  will-change: transform;
+}
+
+.vinyl-spin-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silver-shimmer-text,
+  .gold-shimmer-text {
+    background-position: 50%;
+    animation: none;
+  }
+  .silver-glitter-card::after,
+  .gold-glitter-card::after {
+    opacity: 0.18;
+    animation: none;
+  }
+  .silver-glitter-speck,
+  .gold-glitter-speck,
+  .constellation-node,
+  .petal-drift-a,
+  .petal-drift-b {
+    opacity: 0.65;
+    animation: none;
+  }
+  .shooting-star {
+    opacity: 0;
+    animation: none;
+  }
+  .btn-kamal-corner,
+  .btn-emanuel-corner,
+  .btn-kamal-corner::after,
+  .btn-emanuel-corner::after,
+  .animate-pin-shake,
+  .soundwave-bar,
+  .vinyl-spin {
+    transition: none;
+    animation: none;
+  }
+}

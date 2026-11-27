@@ -1,0 +1,6 @@
+{
+  "name": "Kamal & Emanuel · Our Corners",
+  "description": "A pastel couples space for Kamal and Emanuel featuring Kamal's pink and silver corner and Emanuel's blue and gold corner.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

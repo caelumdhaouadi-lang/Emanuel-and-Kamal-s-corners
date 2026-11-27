@@ -1,0 +1,275 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'kamaldhaouadi@gmail.com' ||
+        request.auth.token.email == 'kamalxshj@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCorner(corner) {
+      return corner is string && (corner == 'kamal' || corner == 'emanuel');
+    }
+
+    function isValidCornerStatus(data) {
+      return data.keys().hasAll(['corner', 'text', 'mood', 'authorUid', 'authorName', 'visibility', 'updatedAt'])
+        && data.keys().hasOnly(['corner', 'text', 'mood', 'authorUid', 'authorName', 'visibility', 'updatedAt'])
+        && isValidCorner(data.corner)
+        && data.text is string && data.text.size() <= 140
+        && data.mood is string && data.mood.size() <= 40
+        && data.authorUid is string && isValidId(data.authorUid) && data.authorUid == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.updatedAt == request.time;
+    }
+
+    function isValidCornerNote(data) {
+      return data.keys().hasAll([
+          'corner', 'title', 'bodyHtml', 'bodyText', 'imageData', 'audioData',
+          'audioDurationMs', 'stamp', 'unlockDate', 'pinned', 'favorited',
+          'archived', 'authorUid', 'authorName', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'corner', 'title', 'bodyHtml', 'bodyText', 'imageData', 'audioData',
+          'audioDurationMs', 'stamp', 'unlockDate', 'pinned', 'favorited',
+          'archived', 'authorUid', 'authorName', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && isValidCorner(data.corner)
+        && data.title is string && data.title.size() <= 120
+        && data.bodyHtml is string && data.bodyHtml.size() <= 12000
+        && data.bodyText is string && data.bodyText.size() <= 8000
+        && data.imageData is string && data.imageData.size() <= 260000
+        && data.audioData is string && data.audioData.size() <= 340000
+        && data.audioDurationMs is number && data.audioDurationMs >= 0 && data.audioDurationMs <= 120000
+        && data.stamp is string && data.stamp.size() <= 32
+        && data.unlockDate is string && data.unlockDate.size() <= 10
+        && data.pinned is bool
+        && data.favorited is bool
+        && data.archived is bool
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNoteComment(data) {
+      return data.keys().hasAll(['noteId', 'corner', 'body', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.keys().hasOnly(['noteId', 'corner', 'body', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && isValidId(data.noteId)
+        && isValidCorner(data.corner)
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 600
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidFrontPolaroid(data) {
+      return data.keys().hasAll(['imageData', 'caption', 'favorited', 'archived', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.keys().hasOnly(['imageData', 'caption', 'favorited', 'archived', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.imageData is string && data.imageData.size() >= 10 && data.imageData.size() <= 260000
+        && data.caption is string && data.caption.size() <= 60
+        && data.favorited is bool
+        && data.archived is bool
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConstellationStar(data) {
+      return data.keys().hasAll(['x', 'y', 'label', 'tone', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.keys().hasOnly(['x', 'y', 'label', 'tone', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.x is number && data.x >= 0 && data.x <= 100
+        && data.y is number && data.y >= 0 && data.y <= 100
+        && data.label is string && data.label.size() <= 40
+        && (data.tone == 'silver' || data.tone == 'gold')
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConstellationLine(data) {
+      return data.keys().hasAll(['fromStarId', 'toStarId', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.keys().hasOnly(['fromStarId', 'toStarId', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && isValidId(data.fromStarId)
+        && isValidId(data.toStarId)
+        && data.fromStarId != data.toStarId
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSavedConstellation(data) {
+      return data.keys().hasAll(['title', 'caption', 'stars', 'lines', 'starCount', 'lineCount', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.keys().hasOnly(['title', 'caption', 'stars', 'lines', 'starCount', 'lineCount', 'authorUid', 'authorName', 'visibility', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 60
+        && data.caption is string && data.caption.size() <= 160
+        && data.stars is list && data.stars.size() >= 1 && data.stars.size() <= 60 && data.stars[0] is map
+        && data.lines is list && data.lines.size() <= 120 && (data.lines.size() == 0 || data.lines[0] is map)
+        && data.starCount is number && data.starCount >= 1 && data.starCount <= 60
+        && data.lineCount is number && data.lineCount >= 0 && data.lineCount <= 120
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.visibility == 'shared'
+        && data.createdAt is timestamp;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    match /cornerStatuses/{cornerId} {
+      allow get: if isVerifiedUser() && isValidId(cornerId) && isValidCorner(cornerId);
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidCorner(cornerId) && isValidCornerStatus(incoming()) && incoming().corner == cornerId;
+      allow update: if isVerifiedUser() && isValidCorner(cornerId) && isValidCornerStatus(incoming()) && incoming().corner == cornerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['text', 'mood', 'authorUid', 'authorName', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /cornerNotes/{noteId} {
+      allow get: if isVerifiedUser() && isValidId(noteId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(noteId) && isValidCornerNote(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(noteId) && isValidCornerNote(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().corner == existing().corner
+        && incoming().visibility == existing().visibility
+        && (
+          (
+            (existing().authorUid == request.auth.uid || isAdmin())
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'bodyHtml', 'bodyText', 'imageData', 'audioData',
+              'audioDurationMs', 'stamp', 'unlockDate', 'pinned', 'favorited',
+              'archived', 'updatedAt'
+            ])
+          ) || (
+            incoming().updatedAt == existing().updatedAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['favorited'])
+          ) || (
+            incoming().updatedAt == existing().updatedAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['pinned'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(noteId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /noteComments/{commentId} {
+      allow get: if isVerifiedUser() && isValidId(commentId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(commentId) && isValidNoteComment(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/cornerNotes/$(incoming().noteId));
+      allow update: if isVerifiedUser() && isValidId(commentId) && isValidNoteComment(incoming())
+        && (existing().authorUid == request.auth.uid || isAdmin())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().noteId == existing().noteId
+        && incoming().corner == existing().corner
+        && incoming().visibility == existing().visibility
+        && incoming().diff(existing()).affectedKeys().hasOnly(['body']);
+      allow delete: if isVerifiedUser() && isValidId(commentId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /frontPolaroids/{polaroidId} {
+      allow get: if isVerifiedUser() && isValidId(polaroidId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(polaroidId) && isValidFrontPolaroid(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(polaroidId) && isValidFrontPolaroid(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().imageData == existing().imageData
+        && incoming().visibility == existing().visibility
+        && (
+          (
+            (existing().authorUid == request.auth.uid || isAdmin())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'favorited', 'archived'])
+          ) || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['favorited'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(polaroidId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /constellationStars/{starId} {
+      allow get: if isVerifiedUser() && isValidId(starId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(starId) && isValidConstellationStar(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(starId) && isValidConstellationStar(incoming())
+        && (existing().authorUid == request.auth.uid || isAdmin())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().visibility == existing().visibility
+        && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'x', 'y', 'tone']);
+      allow delete: if isVerifiedUser() && isValidId(starId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /constellationLines/{lineId} {
+      allow get: if isVerifiedUser() && isValidId(lineId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(lineId) && isValidConstellationLine(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/constellationStars/$(incoming().fromStarId))
+        && existsAfter(/databases/$(database)/documents/constellationStars/$(incoming().toStarId));
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(lineId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    match /savedConstellations/{constellationId} {
+      allow get: if isVerifiedUser() && isValidId(constellationId) && existing().visibility == 'shared';
+      allow list: if isVerifiedUser() && existing().visibility == 'shared';
+      allow create: if isVerifiedUser() && isValidId(constellationId) && isValidSavedConstellation(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(constellationId) && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+  }
+}
