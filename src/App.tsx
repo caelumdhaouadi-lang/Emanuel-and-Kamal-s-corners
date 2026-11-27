@@ -31,8 +31,7 @@ const PLAYLIST_ID = '4vf1o48sySD4UnBgWa8oRu';
 
 const SpotifyPlayer = (_props: Record<string, unknown>) => {
   const dark = useIsDark();
-  const src = `https://open.spotify.com/embed/playlist/${PLAYLIST_ID}${dark ? '?theme=0' : ''}`;
-  return (
+  const src = `https://open.spotify.com/embed/playlist/${4vf1o48sySD4UnBgWa8oRu}${dark ? '?theme=0' : ''}
     <section className="relative z-[2] mx-auto mt-12 w-full max-w-4xl rounded-[2rem] bg-gradient-to-br from-[#f9a8d4]/60 via-[#c4b5fd]/60 to-[#93c5fd]/60 p-[1.5px] shadow-[0_24px_60px_-26px_rgba(124,92,180,0.5)] dark:from-[#f5df9c]/35 dark:via-[#8b7cc8]/30 dark:to-[#38bdf8]/25 dark:shadow-[0_24px_60px_-26px_rgba(0,0,0,0.85)]">
       <div className="rounded-[calc(2rem-1.5px)] bg-white/70 px-5 py-8 text-center backdrop-blur-md transition-colors duration-500 dark:bg-[#161126]/90 sm:px-8 sm:py-10">
         <div className="flex items-center justify-center gap-2 text-[#8b6fb8] dark:text-[#f5df9c]">
