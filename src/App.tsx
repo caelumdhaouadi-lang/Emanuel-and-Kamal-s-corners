@@ -13,6 +13,16 @@ import type { ViewKey, WeatherCondition } from './types/app';
 
 const CornerStatus = lazy(() => import('./components/CornerStatus').then((m) => ({ default: m.CornerStatus })));
 const CornerNotes = lazy(() => import('./components/CornerNotes').then((m) => ({ default: m.CornerNotes })));
+const SpotifyPlayer = () => (
+  <iframe
+    src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID"
+    width="100%"
+    height="352"
+    style={{ border: 0, borderRadius: 16 }}
+    allow="encrypted-media"
+    loading="lazy"
+  />
+);
 const HippoGame = lazy(() => import('./components/HippoGame').then((m) => ({ default: m.HippoGame })));
 const OrcaGame = lazy(() => import('./components/OrcaGame').then((m) => ({ default: m.OrcaGame })));
 const EmanuelLetterModal = lazy(() =>
@@ -92,7 +102,6 @@ export default function App() {
     unlocked,
     ducked: nightMelody.isPlaying || dayMelody.isPlaying || playlistPlayer.isPlaying,
   });
-
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
