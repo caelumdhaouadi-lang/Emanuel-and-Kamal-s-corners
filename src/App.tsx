@@ -14,23 +14,57 @@ import type { ViewKey, WeatherCondition } from './types/app';
 const CornerStatus = lazy(() => import('./components/CornerStatus').then((m) => ({ default: m.CornerStatus })));
 const CornerNotes = lazy(() => import('./components/CornerNotes').then((m) => ({ default: m.CornerNotes })));
 const SpotifyPlayer = (_props: Record<string, unknown>) => (
-  <section className="relative z-[2] mx-auto mt-10 w-full max-w-4xl rounded-[2rem] border border-white/60 bg-white/45 p-5 text-center shadow-[0_18px_44px_-22px_rgba(124,92,180,0.35)] backdrop-blur-md dark:border-white/15 dark:bg-[#161126]/80 sm:p-7">
-    <h2 className="font-display text-3xl font-medium tracking-tight text-[#241b35] dark:text-[#f3ecfc]">
-      Our playlist
-    </h2>
-    <p className="mt-1 text-xs italic text-[#5d4c7a] dark:text-[#cbd5e1]">a shared soundtrack ✧</p>
-    <div aria-hidden="true" className="silver-divider mx-auto my-4 h-px w-24" />
-    <iframe
-      src="https://open.spotify.com/embed/playlist/4vf1o48sySD4UnBgWa8oRu?theme=0"
-      title="Our Spotify playlist"
-      width="100%"
-      height="352"
-      style={{ border: 0, borderRadius: 20 }}
-      allow="encrypted-media"
-      loading="lazy"
-    />
-  </section>
-);
+const useIsDark = () => {
+  const [dark, setDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
+  useEffect(() => {
+    const el = document.documentElement;
+    const obs = new MutationObserver(() => setDark(el.classList.contains('dark')));
+    obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+    return () => obs.disconnect();
+  }, []);
+  return dark;
+};
+
+const PLAYLIST_ID = '4vf1o48sySD4UnBgWa8oRu';
+
+const SpotifyPlayer = (_props: Record<string, unknown>) => {
+  const dark = useIsDark();
+  const src = `https://open.spotify.com/embed/playlist/${PLAYLIST_ID}${dark ? '?theme=0' : ''}`;
+  return (
+    <section className="relative z-[2] mx-auto mt-12 w-full max-w-4xl rounded-[2rem] bg-gradient-to-br from-[#f9a8d4]/60 via-[#c4b5fd]/60 to-[#93c5fd]/60 p-[1.5px] shadow-[0_24px_60px_-26px_rgba(124,92,180,0.5)] dark:from-[#f5df9c]/35 dark:via-[#8b7cc8]/30 dark:to-[#38bdf8]/25 dark:shadow-[0_24px_60px_-26px_rgba(0,0,0,0.85)]">
+      <div className="rounded-[calc(2rem-1.5px)] bg-white/70 px-5 py-8 text-center backdrop-blur-md transition-colors duration-500 dark:bg-[#161126]/90 sm:px-8 sm:py-10">
+        <div className="flex items-center justify-center gap-2 text-[#8b6fb8] dark:text-[#f5df9c]">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="text-[10px] uppercase tracking-[0.35em]">shared soundtrack</span>
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        </div>
+        <h2 className="font-display mt-3 text-4xl font-medium tracking-tight text-[#241b35] dark:text-[#f3ecfc]">
+          Our playlist
+        </h2>
+        <p className="mt-1 text-xs italic text-[#5d4c7a] dark:text-[#cbd5e1]">songs that sound like us ✧</p>
+        <div aria-hidden="true" className="silver-divider mx-auto my-5 h-px w-28" />
+        <div className="relative overflow-hidden rounded-[22px] shadow-[0_16px_40px_-20px_rgba(124,92,180,0.55)] ring-1 ring-white/70 dark:shadow-[0_16px_40px_-20px_rgba(0,0,0,0.9)] dark:ring-white/10">
+          <iframe
+            key={dark ? 'night' : 'day'}
+            src={src}
+            title="Our Spotify playlist"
+            width="100%"
+            height="352"
+            style={{ border: 0, display: 'block' }}
+            allow="encrypted-media"
+            loading="lazy"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#fce7f3]/10 to-[#c4b5fd]/15 mix-blend-soft-light dark:from-[#0f172a]/20 dark:to-[#1b1430]/30"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
 const HippoGame = lazy(() => import('./components/HippoGame').then((m) => ({ default: m.HippoGame })));
 const OrcaGame = lazy(() => import('./components/OrcaGame').then((m) => ({ default: m.OrcaGame })));
 const EmanuelLetterModal = lazy(() =>
