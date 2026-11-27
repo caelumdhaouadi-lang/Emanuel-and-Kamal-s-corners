@@ -31,7 +31,6 @@ const SpotifyPlayer = (_props: Record<string, unknown>) => (
     />
   </section>
 );
-);
 const HippoGame = lazy(() => import('./components/HippoGame').then((m) => ({ default: m.HippoGame })));
 const OrcaGame = lazy(() => import('./components/OrcaGame').then((m) => ({ default: m.OrcaGame })));
 const EmanuelLetterModal = lazy(() =>
