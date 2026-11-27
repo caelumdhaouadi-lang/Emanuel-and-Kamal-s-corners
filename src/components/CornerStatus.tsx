@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import { signInWithPopup } from 'firebase/auth';
+import { signInWithRedirect() } from 'firebase/auth';
 import { doc, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
 import type { CornerKey } from '../types/app';
