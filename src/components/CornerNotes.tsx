@@ -24,7 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import { signInWithRedirect() } from 'firebase/auth';
+import { signInWithRedirect } from 'firebase/auth';
 import {
   collection,
   deleteDoc,
