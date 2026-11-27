@@ -13,7 +13,7 @@ import type { ViewKey, WeatherCondition } from './types/app';
 
 const CornerStatus = lazy(() => import('./components/CornerStatus').then((m) => ({ default: m.CornerStatus })));
 const CornerNotes = lazy(() => import('./components/CornerNotes').then((m) => ({ default: m.CornerNotes })));
-const SpotifyPlayer = () => (
+const SpotifyPlayer = (_props: Record<string, unknown>) => (
   <iframe
     src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID"
     width="100%"
@@ -31,8 +31,6 @@ const EmanuelLetterModal = lazy(() =>
 const ConstellationView = lazy(() =>
   import('./components/ConstellationView').then((m) => ({ default: m.ConstellationView }))
 );
-const SpotifyPlayer = lazy(() => import('./components/SpotifyPlayer').then((m) => ({ default: m.SpotifyPlayer })));
-
 const FRONT_BG = '/assets/front_pastel_sky-CIvj7giy.jpg';
 const KAMAL_BG = '/assets/kamal_pink_damask-DIAPXUu5.jpg';
 const EMANUEL_BG = '/assets/emanuel_celestial_gold-B39jF_zI.jpg';
