@@ -21,7 +21,7 @@ const SpotifyPlayer = (_props: Record<string, unknown>) => (
     <p className="mt-1 text-xs italic text-[#5d4c7a] dark:text-[#cbd5e1]">a shared soundtrack ✧</p>
     <div aria-hidden="true" className="silver-divider mx-auto my-4 h-px w-24" />
     <iframe
-      src="https://open.spotify.com/embed/playlist/https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID?theme=0?theme=0"
+      src="https://open.spotify.com/embed/playlist/4vf1o48sySD4UnBgWa8oRu?theme=0"
       title="Our Spotify playlist"
       width="100%"
       height="352"
