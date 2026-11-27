@@ -15,7 +15,7 @@ const CornerStatus = lazy(() => import('./components/CornerStatus').then((m) => 
 const CornerNotes = lazy(() => import('./components/CornerNotes').then((m) => ({ default: m.CornerNotes })));
 const SpotifyPlayer = (_props: Record<string, unknown>) => (
   <iframe
-    src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID"
+        src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID"
     width="100%"
     height="352"
     style={{ border: 0, borderRadius: 16 }}
