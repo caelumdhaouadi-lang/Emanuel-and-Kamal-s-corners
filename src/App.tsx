@@ -604,4 +604,4 @@ export default function App() {
                   <span className="silver-divider h-px flex-1" />
                 </div>
 
-                {/* Corner navigati
+                {/* Corner navigation */}
