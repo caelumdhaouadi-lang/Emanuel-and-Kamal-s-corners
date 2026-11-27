@@ -602,9 +602,6 @@ export default function App() {
                   </span>
                   <span className="silver-divider h-px flex-1" />
                 </div>
-
-                {/* Corner navigation */}
-                
                 {/* Corner navigation */}
                 <div className="mx-auto mt-10 grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
                   {[
