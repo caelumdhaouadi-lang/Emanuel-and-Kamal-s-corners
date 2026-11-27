@@ -65,17 +65,18 @@ const ConstellationView = lazy(() =>
   }))
 );
 
-// Background images
+// Assets
 const FRONT_BG = '/assets/front_pastel_sky-CIvj7giy.jpg';
 const KAMAL_BG = '/assets/kamal_pink_damask-DIAPXUu5.jpg';
 const EMANUEL_BG = '/assets/emanuel_celestial_gold-B39jF_zI.jpg';
 
+// Storage
+const UNLOCK_STORAGE_KEY = 'our_corners_unlocked_v1';
+
 // Spotify playlist
 const PLAYLIST_ID = '4vf1o48sySD4UnBgWa8oRu';
 
-const UNLOCK_STORAGE_KEY = 'our_corners_unlocked_v1';
-
-// Detect dark mode
+// Dark mode observer
 const useIsDark = () => {
   const [dark, setDark] = useState(
     () =>
@@ -109,7 +110,6 @@ const SpotifyPlayer = (_props: Record<string, unknown>) => {
 
   return (
     <section className="relative z-[2] mx-auto mt-12 w-full max-w-4xl rounded-[2rem] bg-gradient-to-br from-[#f9a8d4]/60 via-[#c4b5fd]/60 to-[#93c5fd]/60 p-[1.5px] shadow-[0_24px_60px_-26px_rgba(124,92,180,0.5)] dark:from-[#f5df9c]/35 dark:via-[#8b7cc8]/30 dark:to-[#38bdf8]/25 dark:shadow-[0_24px_60px_-26px_rgba(0,0,0,0.85)]">
-
       <div className="rounded-[calc(2rem-1.5px)] bg-white/70 px-5 py-8 text-center backdrop-blur-md transition-colors duration-500 dark:bg-[#161126]/90 sm:px-8 sm:py-10">
 
         <div className="flex items-center justify-center gap-2 text-[#8b6fb8] dark:text-[#f5df9c]">
@@ -206,7 +206,6 @@ export default function App() {
 
   const [view, setView] = useState<ViewKey>('front');
   const [isDark, setIsDark] = useState(false);
-
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const [user, setUser] = useState<User | null>(auth.currentUser);
@@ -259,7 +258,7 @@ export default function App() {
     return () => unsub();
   }, []);
 
-  // Dark mode management
+  // Dark mode
   useEffect(() => {
     if (!unlocked) {
       document.documentElement.classList.remove('dark');
@@ -273,17 +272,14 @@ export default function App() {
     };
   }, [isDark, unlocked]);
 
-  // Scroll to top when changing views
+  // Scroll to top on view changes
   useEffect(() => {
     if (unlocked) {
-      window.scrollTo({
-        top: 0,
-        behavior: 'auto',
-      });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [view, unlocked]);
 
-  // Unlock handler
+  // Unlock
   const handleUnlock = () => {
     try {
       window.sessionStorage.setItem(UNLOCK_STORAGE_KEY, '2611');
@@ -303,12 +299,11 @@ export default function App() {
     }));
   };
 
-  // PIN gate
   if (!unlocked) {
     return <PinGate onUnlock={handleUnlock} />;
   }
 
-  // Main wrapper styling
+  // Page wrapper
   const wrapperCls =
     view === 'kamal'
       ? 'canvas-kamal relative flex min-h-screen flex-col items-center overflow-x-hidden px-3.5 pb-12 pt-6 sm:px-6 sm:pt-10 md:pb-24'
@@ -347,16 +342,13 @@ export default function App() {
 
         {view !== 'constellation' && <FloatingPetals />}
 
-        {/* Constellation view */}
+        {/* Constellation */}
         {view === 'constellation' && (
           <>
             <GlitterField variant="gold" density="rich" />
             <NightSkyDecor variant="gold" />
 
-            <TopNav
-              view={view}
-              onSelectView={setView}
-            />
+            <TopNav view={view} onSelectView={setView} />
 
             <AtmosphereControls
               view={view}
@@ -371,10 +363,7 @@ export default function App() {
                 <SectionFallback label="Entering our shared night sky…" />
               }
             >
-              <ConstellationView
-                user={user}
-                authReady={authReady}
-              />
+              <ConstellationView user={user} authReady={authReady} />
             </Suspense>
           </>
         )}
@@ -383,13 +372,9 @@ export default function App() {
         {view === 'kamal' && (
           <>
             <GlitterField variant="silver" density="rich" />
-
             {isDark && <NightSkyDecor variant="silver" />}
 
-            <TopNav
-              view={view}
-              onSelectView={setView}
-            />
+            <TopNav view={view} onSelectView={setView} />
 
             <AtmosphereControls
               view={view}
@@ -472,13 +457,9 @@ export default function App() {
         {view === 'emanuel' && (
           <>
             <GlitterField variant="gold" density="rich" />
-
             {isDark && <NightSkyDecor variant="gold" />}
 
-            <TopNav
-              view={view}
-              onSelectView={setView}
-            />
+            <TopNav view={view} onSelectView={setView} />
 
             <AtmosphereControls
               view={view}
@@ -567,13 +548,9 @@ export default function App() {
         {view === 'front' && (
           <>
             <GlitterField variant="silver" density="rich" />
-
             {isDark && <NightSkyDecor variant="silver" />}
 
-            <TopNav
-              view={view}
-              onSelectView={setView}
-            />
+            <TopNav view={view} onSelectView={setView} />
 
             <div className="mb-4 md:mb-0">
               <AtmosphereControls
@@ -627,217 +604,4 @@ export default function App() {
                   <span className="silver-divider h-px flex-1" />
                 </div>
 
-                {/* Corner navigation */}
-                <div className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
-
-                  <button
-                    type="button"
-                    onClick={() => setView('kamal')}
-                    className="btn-kamal-corner group relative cursor-pointer rounded-2xl px-7 py-10 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64748b] focus-visible:ring-offset-2 dark:focus-visible:ring-[#f8fafc]"
-                  >
-
-                    {!imgErrors.kamalPreview && (
-                      <img
-                        src={KAMAL_BG}
-                        alt=""
-                        aria-hidden="true"
-                        onError={() => markImgError('kamalPreview')}
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.08] object-cover object-top opacity-42 transition-transform duration-500 group-hover:scale-[1.14] dark:opacity-25"
-                      />
-                    )}
-
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#fff5fa]/72 via-[#fce7f3]/62 to-[#fbcfe8]/76 dark:from-[#2b1523]/78 dark:via-[#3b1c2f]/72 dark:to-[#281320]/82"
-                    />
-
-                    <div className="relative z-[1] flex flex-col items-center">
-                      <span
-                        className="silver-shimmer-text text-sm leading-none"
-                        aria-hidden="true"
-                      >
-                        ✦
-                      </span>
-
-                      <span className="font-display mt-3 inline-flex items-center gap-2 whitespace-nowrap text-3xl font-medium tracking-tight text-[#2c1421] dark:text-[#fcebf3]">
-                        <span>Kamal&apos;s corner</span>
-
-                        <ArrowRight
-                          className="h-4 w-4 text-[#64748b] transition-transform duration-200 group-hover:translate-x-1 dark:text-[#e2e8f0]"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setView('emanuel')}
-                    className="btn-emanuel-corner group relative cursor-pointer rounded-2xl px-7 py-10 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c6a154] focus-visible:ring-offset-2 dark:focus-visible:ring-[#fff3cf]"
-                  >
-
-                    {!imgErrors.emanuelPreview && (
-                      <img
-                        src={EMANUEL_BG}
-                        alt=""
-                        aria-hidden="true"
-                        onError={() => markImgError('emanuelPreview')}
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.08] object-cover object-top opacity-42 transition-transform duration-500 group-hover:scale-[1.14] dark:opacity-25"
-                      />
-                    )}
-
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f3f9ff]/72 via-[#e0f2fe]/62 to-[#dbeafe]/76 dark:from-[#0d1a33]/78 dark:via-[#132547]/72 dark:to-[#0a1529]/82"
-                    />
-
-                    <div className="relative z-[1] flex flex-col items-center">
-                      <span
-                        className="gold-shimmer-text text-sm leading-none"
-                        aria-hidden="true"
-                      >
-                        ✦
-                      </span>
-
-                      <span className="font-display mt-3 inline-flex items-center gap-2 whitespace-nowrap text-3xl font-medium tracking-tight text-[#131f38] dark:text-[#f8f1dc]">
-                        <span>Emanuel&apos;s corner</span>
-
-                        <ArrowRight
-                          className="h-4 w-4 text-[#8a641c] transition-transform duration-200 group-hover:translate-x-1 dark:text-[#f5df9c]"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </main>
-
-            {/* Polaroid board */}
-            <PolaroidBoard
-              user={user}
-              authReady={authReady}
-            />
-
-            {/* Dual clock and weather */}
-            <DualClockWeather
-              weather={weather}
-              isPlaying={nightMelody.isPlaying}
-              onToggleCrescent={nightMelody.togglePlay}
-              isSunPlaying={dayMelody.isPlaying}
-              onToggleSun={dayMelody.togglePlay}
-            />
-
-            {/* Constellation navigation */}
-            <button
-              type="button"
-              onClick={() => setView('constellation')}
-              className="silver-glitter-card group relative z-[2] mt-6 flex w-full max-w-4xl cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-[#fff5fa]/85 via-[#f3e8ff]/82 to-[#e0f2fe]/85 px-6 py-5 text-left text-[#241b35] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#64748b] dark:from-[#080e24]/92 dark:via-[#111938]/90 dark:to-[#171030]/92 dark:text-[#f8f5ff] dark:focus-visible:ring-[#f5df9c] sm:px-8"
-            >
-
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(24rem_12rem_at_18%_40%,rgba(244,114,182,0.16),transparent_65%),radial-gradient(24rem_12rem_at_82%_50%,rgba(96,165,250,0.2),transparent_65%)] dark:bg-[radial-gradient(28rem_14rem_at_18%_40%,rgba(147,51,134,0.34),transparent_65%),radial-gradient(26rem_14rem_at_82%_50%,rgba(37,99,185,0.36),transparent_65%)]"
-              />
-
-              <div className="relative z-[1] flex items-center gap-3.5">
-
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#94a3b8]/55 bg-white/80 text-[#64748b] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:border-[#f5df9c]/40 dark:bg-white/10 dark:text-[#f5df9c] dark:shadow-none">
-                  <Sparkles
-                    className="h-4 w-4"
-                    aria-hidden="true"
-                  />
-                </span>
-
-                <div>
-                  <p className="font-display text-2xl font-medium tracking-tight text-[#241b35] dark:text-white">
-                    Constellation connect
-                  </p>
-
-                  <p className="text-xs text-[#5d4c7a] dark:text-[#cbd5e1]">
-                    Open our shared night sky canvas
-                  </p>
-                </div>
-              </div>
-
-              <span className="relative z-[1] inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#475569] transition-colors group-hover:text-[#241b35] dark:text-[#f5df9c] dark:group-hover:text-[#fff3cf]">
-                <span>Enter sky</span>
-
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </span>
-            </button>
-          </>
-        )}
-
-        {/* Shared Spotify playlist */}
-        <Suspense
-          fallback={<SectionFallback label="Loading playlist…" />}
-        >
-          <SpotifyPlayer
-            variant={
-              view === 'emanuel' || view === 'constellation'
-                ? 'gold'
-                : 'silver'
-            }
-            view={view}
-            isDark={isDark}
-            forceDark={view === 'constellation'}
-            maxWidthClass={
-              view === 'front' ? 'max-w-4xl' : 'max-w-5xl'
-            }
-            playlistId={playlistPlayer.playlistId}
-            isCustomPlaylist={playlistPlayer.isCustomPlaylist}
-            playlist={playlistPlayer.playlist}
-            loadingPlaylist={playlistPlayer.loadingPlaylist}
-            playlistError={playlistPlayer.playlistError}
-            currentIndex={playlistPlayer.currentIndex}
-            currentTrack={playlistPlayer.currentTrack}
-            isPlaying={playlistPlayer.isPlaying}
-            isLoadingTrack={playlistPlayer.isLoadingTrack}
-            shuffle={playlistPlayer.shuffle}
-            repeatMode={playlistPlayer.repeatMode}
-            volume={playlistPlayer.volume}
-            playbackSource={playlistPlayer.playbackSource}
-            currentTimeSec={playlistPlayer.currentTimeSec}
-            durationSec={playlistPlayer.durationSec}
-            onTogglePlay={playlistPlayer.togglePlay}
-            onPlayTrack={playlistPlayer.playTrack}
-            onNext={playlistPlayer.nextTrack}
-            onPrev={playlistPlayer.prevTrack}
-            onSeek={playlistPlayer.seekTo}
-            onSetVolume={playlistPlayer.setVolume}
-            onToggleShuffle={playlistPlayer.toggleShuffle}
-            onToggleRepeat={playlistPlayer.toggleRepeat}
-            onChangePlaylist={playlistPlayer.changePlaylist}
-            onResetPlaylist={playlistPlayer.resetPlaylist}
-          />
-        </Suspense>
-      </div>
-
-      {/* Persistent hidden YouTube iframe containers */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -bottom-[240px] right-0 h-[200px] w-[200px] opacity-[0.001]"
-      >
-        <div ref={nightMelody.ytHostRef} />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -bottom-[240px] right-[220px] h-[200px] w-[200px] opacity-[0.001]"
-      >
-        <div ref={dayMelody.ytHostRef} />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -bottom-[240px] left-0 h-[200px] w-[200px] opacity-[0.001]"
-      >
-        <div ref={playlistPlayer.ytHostRef} />
-      </div>
-    </ErrorBoundary>
-  );
-}
+                {/* Corner navigati
