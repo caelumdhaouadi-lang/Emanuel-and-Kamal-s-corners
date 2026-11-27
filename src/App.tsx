@@ -1,4 +1,3 @@
-
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import type { User } from 'firebase/auth';
@@ -605,3 +604,75 @@ export default function App() {
                 </div>
 
                 {/* Corner navigation */}
+                
+                {/* Corner navigation */}
+                <div className="mx-auto mt-10 grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+                  {[
+                    {
+                      title: "Kamal's corner",
+                      subtitle: 'A little world of my own',
+                      target: 'kamal' as ViewKey,
+                      symbol: '✧',
+                    },
+                    {
+                      title: "Emanuel's corner",
+                      subtitle: 'A little world for you',
+                      target: 'emanuel' as ViewKey,
+                      symbol: '☾',
+                    },
+                    {
+                      title: 'Our constellation',
+                      subtitle: 'Where our skies meet',
+                      target: 'constellation' as ViewKey,
+                      symbol: '✦',
+                    },
+                  ].map((item) => (
+                    <button
+                      key={item.target}
+                      type="button"
+                      onClick={() => setView(item.target)}
+                      className="group flex min-h-36 flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/55 px-4 py-6 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/80 hover:shadow-lg dark:border-white/15 dark:bg-white/5 dark:hover:bg-white/10"
+                    >
+                      <span className="text-2xl text-[#a78bca] transition-transform duration-300 group-hover:scale-125 dark:text-[#f5df9c]">
+                        {item.symbol}
+                      </span>
+
+                      <span className="mt-3 font-display text-lg text-[#352747] dark:text-[#f3ecfc]">
+                        {item.title}
+                      </span>
+
+                      <span className="mt-1 text-[11px] text-[#76658c] dark:text-[#cbd5e1]">
+                        {item.subtitle}
+                      </span>
+
+                      <ArrowRight className="mt-3 h-4 w-4 text-[#a78bca] transition-transform duration-300 group-hover:translate-x-1 dark:text-[#f5df9c]" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </main>
+
+            {/* Tunisia and Indonesia clocks and weather */}
+            <DualClockWeather
+              weather={weather}
+              isPlaying={nightMelody.isPlaying}
+              onToggleCrescent={nightMelody.togglePlay}
+              isSunPlaying={dayMelody.isPlaying}
+              onToggleSun={dayMelody.togglePlay}
+            />
+
+            {/* Shared memories */}
+            <PolaroidBoard
+              user={user}
+              authReady={authReady}
+            />
+
+            {/* Shared soundtrack */}
+            <SpotifyPlayer />
+          </>
+        )}
+
+      </div>
+    </ErrorBoundary>
+  );
+}
